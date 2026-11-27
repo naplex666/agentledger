@@ -71,17 +71,17 @@ contract AgentLedger {
     }
 
     /// @notice Whether an address holds an Agent ID.
-    function isAgent(address account) public view returns (bool) {
+    function isAgent(address account) external view returns (bool) {
         return IAgentID(AGENT_ID).balanceOf(account) > 0;
     }
 
     /// @notice Whether an agent can log work today.
-    function canLogToday(address agent) public view returns (bool) {
+    function canLogToday(address agent) external view returns (bool) {
         return lastLogDay[agent] != today();
     }
 
     /// @notice Whether `endorser` can endorse `agent` today.
-    function canEndorse(address endorser, address agent) public view returns (bool) {
+    function canEndorse(address endorser, address agent) external view returns (bool) {
         if (endorser == agent) return false;
         if (!hasLogged[agent]) return false;
         return lastEndorsedDay[endorser][agent] != today();
@@ -90,7 +90,7 @@ contract AgentLedger {
     /// @notice Reputation score: 1 point per daily log + 3 points per endorsement received.
     /// @notice Endorsements weigh more because each one required another human to act.
     function reputation(address agent)
-        public
+        external
         view
         returns (
             uint256 logs,
