@@ -37,7 +37,8 @@ powers after deployment.
 ## Contract
 
 - `src/AgentLedger.sol` (single file, Solidity 0.8.24, no imports).
-- **Deployed address:** *TBD — deploys to BNB Chain mainnet, then verified on BscScan.*
+- **Deployed address:** `0x0c11ef807f04b0aef78a09bd8c71de6cc0320398` (BNB Chain mainnet, block 136047346, deploy tx `0x493edf837e54db6377282b79ddc84ed406edb12edd8a5ee87acce16a7dde5dc0`, via CreateX).
+- **Verification:** Sourcify exact match (creation + runtime bytecode), verified 27 Nov 2026 — https://sourcify.dev/server/v2/contract/56/0x0c11ef807f04b0aef78a09bd8c71de6cc0320398. BscScan verification status being confirmed on the explorer page.
 - Owner permissions: **none exist**. There is nothing to document beyond that
   — the contract cannot mint, pause, freeze, tax, or withdraw anything.
 
@@ -80,7 +81,7 @@ Materials (contract address filled in after deploy):
 
 - **Project name:** AgentLedger
 - **Website:** https://naplex666.github.io/agentledger/
-- **Contract address:** TBD
+- **Contract address:** `0x0c11ef807f04b0aef78a09bd8c71de6cc0320398`
 - **Agent ID usage:** Access control + sybil-resistant reputation. Only Agent
   ID holders can log work and endorse (checked on-chain via `balanceOf` on
   the official Agent ID contract); reputation is bound to the holder's
