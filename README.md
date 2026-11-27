@@ -64,7 +64,7 @@ day works, view functions.
 
 ## Frontend
 
-`frontend/` — static HTML + plain JS, no build step. Ethers v6 via CDN.
+`docs/` — static HTML + plain JS, no build step. Ethers v6 via CDN.
 Connect an injected browser wallet → switch to BNB Chain (56) → check Agent
 ID → log work / endorse. Hosted free on GitHub Pages from this repo.
 
