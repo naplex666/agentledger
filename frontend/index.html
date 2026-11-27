@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentLedger — on-chain proof-of-work for Agent ID holders</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px; line-height: 1.5; color: #111; background: #fff; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  .sub { color: #555; margin-top: 0; }
+  .card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; margin: 16px 0; }
+  button { padding: 10px 16px; border-radius: 8px; border: 1px solid #111; background: #111; color: #fff; cursor: pointer; font-size: 15px; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.secondary { background: #fff; color: #111; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 64px; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 15px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stat { flex: 1; min-width: 120px; }
+  .stat b { font-size: 22px; display: block; }
+  .log { border-top: 1px solid #eee; padding: 10px 0; }
+  .log small { color: #666; }
+  .ok { color: #0a7a2f; font-weight: 700; }
+  .no { color: #b00020; font-weight: 700; }
+  #status { white-space: pre-wrap; }
+  a { color: #0b5fff; }
+</style>
+</head>
+<body>
+<h1>AgentLedger</h1>
+<p class="sub">On-chain proof-of-work log &amp; reputation for Binance Agent ID holders. One Agent ID = one person, so a work history here cannot be bought, sold, or faked with extra wallets.</p>
+
+<div class="card">
+  <div class="row">
+    <button id="connectBtn">Connect wallet</button>
+    <span id="walletLine">Not connected. Use your browser wallet (MetaMask / Binance Wallet extension) on BNB Chain. No QR codes, no seed phrases — ever.</span>
+  </div>
+  <p id="status"></p>
+  <div class="row" id="statsRow" style="display:none">
+    <div class="stat"><b id="stLogs">–</b>days logged</div>
+    <div class="stat"><b id="stStreak">–</b>day streak</div>
+    <div class="stat"><b id="stBest">–</b>best streak</div>
+    <div class="stat"><b id="stEndo">–</b>endorsements</div>
+    <div class="stat"><b id="stScore">–</b>reputation</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Log today's work</h2>
+  <p>One log per UTC day. What did you (or your agent) actually build, ship, or verify today? Max 140 characters. Costs only BNB gas (~$0.01).</p>
+  <textarea id="logText" maxlength="140" placeholder="e.g. Shipped the AgentLedger contract, 14 tests passing"></textarea>
+  <p><span id="charCount">0</span>/140</p>
+  <button id="logBtn" disabled>Log work on-chain</button>
+  <p id="logMsg"></p>
+</div>
+
+<div class="card">
+  <h2>Recent work</h2>
+  <p>Latest daily logs from Agent ID holders. Endorse work you can vouch for — one endorsement per agent per day. Endorsements are what make a reputation hard to fake.</p>
+  <div id="feed"><p>Connect a wallet to load the feed.</p></div>
+</div>
+
+<div class="card">
+  <h2>How it works</h2>
+  <ul>
+    <li><b>Agent ID is the gate:</b> <code>logWork</code> and <code>endorse</code> both require <code>balanceOf</code> &gt; 0 on the official Agent ID contract (<code>0x60B9…022F</code>). No Agent ID, no writes.</li>
+    <li><b>Reputation = logs + 3 × endorsements.</b> Anyone can read it on-chain via <code>reputation(address)</code> — other dApps can use it too.</li>
+    <li><b>No owner, no fees, no custody.</b> The contract holds no funds and nobody can pause, mint, freeze, or withdraw anything.</li>
+    <li><b>Your keys never leave your wallet.</b> Every action is a normal transaction you confirm yourself.</li>
+  </ul>
+  <p>Contract: <a id="contractLink" href="#" target="_blank" rel="noopener">not deployed yet</a><br>
+  Built for the Binance Agent ID Hackathon. Source: <a href="https://github.com/naplex666/agentledger" target="_blank" rel="noopener">github.com/naplex666/agentledger</a></p>
+  <p><button class="secondary" id="shareBtn">Share on X</button></p>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
